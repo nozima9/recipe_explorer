@@ -18,7 +18,10 @@ void main() {
     // Verify that the app title is displayed.
     expect(find.text('Recipe Explorer'), findsOneWidget);
 
-    // Verify that the recipe list screen loads.
-    expect(find.byType(ListView), findsOneWidget);
+    // Verify that the bottom navigation bar is present with 3 tabs
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('Search'), findsOneWidget);
+    expect(find.text('Favorites'), findsOneWidget);
   });
 }

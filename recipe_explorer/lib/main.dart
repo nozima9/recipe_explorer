@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/recipe_list_screen.dart';
+import 'screens/main_screen.dart';
 
 void main() {
   runApp(const RecipeExplorerApp());
@@ -29,7 +29,7 @@ class RecipeExplorerApp extends StatelessWidget {
         fontFamily: 'Roboto',
       ),
       themeMode: ThemeMode.system,
-      home: const RecipeListScreen(),
+      home: const MainScreen(),
     );
   }
 }

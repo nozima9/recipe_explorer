@@ -43,7 +43,7 @@ class _MainScreenState extends State<MainScreen> {
           NavigationDestination(
             icon: Icon(Icons.category_outlined),
             selectedIcon: Icon(Icons.category),
-            label: 'Categories',
+            label: 'Home',
           ),
           NavigationDestination(
             icon: Icon(Icons.search_outlined),

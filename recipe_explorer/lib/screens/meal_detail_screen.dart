@@ -38,12 +38,14 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
       final isFav = await _favoritesStorage.isFavorite(widget.mealId);
 
+      if (!mounted) return; // Check if widget is still in tree
       setState(() {
         _meal = meal;
         _isFavorite = isFav;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return; // Check if widget is still in tree
       setState(() {
         _errorMessage = e.toString().replaceFirst('Exception: ', '');
         _isLoading = false;

@@ -20,7 +20,7 @@ void main() {
 
     // Verify that the bottom navigation bar is present with 3 tabs
     expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
     expect(find.text('Search'), findsOneWidget);
     expect(find.text('Favorites'), findsOneWidget);
   });

@@ -38,11 +38,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
     try {
       final categories = await _mealApi.fetchCategories();
+      if (!mounted) return; // Check if widget is still in tree
       setState(() {
         _categories = categories;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return; // Check if widget is still in tree
       // Catch any error from the API and show it to the user
       setState(() {
         _errorMessage = e.toString().replaceFirst('Exception: ', '');

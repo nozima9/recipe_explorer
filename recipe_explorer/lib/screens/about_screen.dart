@@ -21,15 +21,15 @@ class AboutScreen extends StatelessWidget {
                 child: const Icon(Icons.person, size: 60, color: Colors.grey),
               ),
               const SizedBox(height: 24),
-              // Name - Replace with your name
+              // Name
               const Text(
-                'Your Name',
+                '[YOUR NAME]',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              // Student ID - Replace with your student ID
+              // Student ID
               const Text(
-                'Student ID',
+                '[STUDENT ID]',
                 style: TextStyle(fontSize: 18, color: Colors.grey),
               ),
               const SizedBox(height: 24),

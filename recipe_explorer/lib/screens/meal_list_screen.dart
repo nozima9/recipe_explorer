@@ -43,11 +43,13 @@ class _MealListScreenState extends State<MealListScreen> {
 
     try {
       final meals = await _mealApi.fetchMealsByCategory(widget.categoryName);
+      if (!mounted) return; // Check if widget is still in tree
       setState(() {
         _meals = meals;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return; // Check if widget is still in tree
       // Catch any error from the API and show it to the user
       setState(() {
         _errorMessage = e.toString().replaceFirst('Exception: ', '');

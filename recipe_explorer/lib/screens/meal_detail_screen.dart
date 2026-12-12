@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../services/meal_api.dart';
 import '../../services/favorites_storage.dart';
 import '../../models/meal.dart';
@@ -84,6 +85,26 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           SnackBar(content: Text('Error: ${e.toString()}')),
         );
       }
+    }
+  }
+
+  // Open YouTube video in external browser
+  Future<void> _openYouTube() async {
+    if (_meal == null || _meal!.youtube.isEmpty) return;
+
+    try {
+      final uri = Uri.parse(_meal!.youtube);
+      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!ok && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open the video')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the video')),
+      );
     }
   }
 
@@ -186,6 +207,18 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               _buildInfoChip(Icons.location_on, _meal!.area),
             ],
           ),
+          // YouTube video button - only show if URL exists
+          if (_meal!.youtube.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.play_circle_fill),
+              label: const Text('Watch video on YouTube'),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 48),
+              ),
+              onPressed: _openYouTube,
+            ),
+          ],
           const SizedBox(height: 24),
           const Text(
             'Ingredients',

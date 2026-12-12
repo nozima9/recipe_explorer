@@ -104,24 +104,31 @@ class _MealListScreenState extends State<MealListScreen> {
       );
     }
 
-    // Show list of meals using MealCard
-    return ListView.builder(
-      itemCount: _meals.length,
-      itemBuilder: (context, index) {
-        final meal = _meals[index];
-        return MealCard(
-          meal: meal,
-          onTap: () {
-            // Navigate to meal detail screen with selected meal ID
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => MealDetailScreen(mealId: meal.id),
-              ),
-            );
-          },
-        );
-      },
+    // Show list of meals with pull-to-refresh
+    // RefreshIndicator wraps the scrollable content
+    // onRefresh calls _loadMeals and returns its Future
+    // physics: AlwaysScrollableScrollPhysics() ensures refresh works even with few items
+    return RefreshIndicator(
+      onRefresh: _loadMeals,
+      child: ListView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        itemCount: _meals.length,
+        itemBuilder: (context, index) {
+          final meal = _meals[index];
+          return MealCard(
+            meal: meal,
+            onTap: () {
+              // Navigate to meal detail screen with selected meal ID
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => MealDetailScreen(mealId: meal.id),
+                ),
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

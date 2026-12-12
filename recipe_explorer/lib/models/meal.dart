@@ -6,6 +6,7 @@ class Meal {
   final String area;
   final String instructions;
   final List<String> ingredients;
+  final String youtube;
 
   Meal({
     required this.id,
@@ -15,6 +16,7 @@ class Meal {
     required this.area,
     required this.instructions,
     required this.ingredients,
+    this.youtube = '',
   });
 
   // Create a Meal object from JSON data returned by the API
@@ -40,6 +42,7 @@ class Meal {
       area: json['strArea'] ?? '',
       instructions: json['strInstructions'] ?? '',
       ingredients: ingredientsList,
+      youtube: (json['strYoutube'] ?? '').trim(),
     );
   }
 
@@ -54,7 +57,8 @@ class Meal {
       'strCategory': category,
       'strArea': area,
       'strInstructions': instructions,
-      'ingredients': ingredients, // Save ingredients list directly
+      'ingredients': ingredients,
+      'strYoutube': youtube,
     };
   }
 }

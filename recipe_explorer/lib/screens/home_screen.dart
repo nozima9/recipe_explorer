@@ -38,14 +38,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
     try {
       final categories = await _mealApi.fetchCategories();
-      if (!mounted) return; // Check if widget is still in tree
+      if (!mounted) return;
       setState(() {
         _categories = categories;
         _isLoading = false;
       });
     } catch (e) {
-      if (!mounted) return; // Check if widget is still in tree
-      // Catch any error from the API and show it to the user
+      if (!mounted) return;
       setState(() {
         _errorMessage = e.toString().replaceFirst('Exception: ', '');
         _isLoading = false;
@@ -59,7 +58,6 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('TasteTrail'),
         actions: [
-          // Search icon to open Search screen
           IconButton(
             icon: const Icon(Icons.search),
             onPressed: () {
@@ -70,7 +68,6 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             tooltip: 'Search meals',
           ),
-          // Favorites icon to open Favorites screen
           IconButton(
             icon: const Icon(Icons.favorite),
             onPressed: () {
@@ -81,7 +78,6 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             tooltip: 'Favorites',
           ),
-          // Info icon to open About screen
           IconButton(
             icon: const Icon(Icons.info_outline),
             onPressed: () {
@@ -129,20 +125,25 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
 
-    // Show grid of categories
-    return GridView.builder(
-      padding: const EdgeInsets.all(16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2, // 2 columns
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-        childAspectRatio: 0.85, // Adjust height/width ratio
+    // Simple RefreshIndicator wrapping GridView.builder directly
+    // physics: AlwaysScrollableScrollPhysics() ensures pull-to-refresh works even with few items
+    return RefreshIndicator(
+      onRefresh: _loadCategories,
+      child: GridView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+          childAspectRatio: 0.85,
+        ),
+        itemCount: _categories.length,
+        itemBuilder: (context, index) {
+          final category = _categories[index];
+          return _buildCategoryCard(category);
+        },
       ),
-      itemCount: _categories.length,
-      itemBuilder: (context, index) {
-        final category = _categories[index];
-        return _buildCategoryCard(category);
-      },
     );
   }
 
@@ -152,7 +153,6 @@ class _HomeScreenState extends State<HomeScreen> {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          // Navigate to meal list screen with selected category name and ID
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -166,12 +166,10 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Category image
             Expanded(
               child: Image.network(
                 category.imageUrl,
                 fit: BoxFit.cover,
-                // Handle broken images gracefully
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
                     color: Colors.grey[200],
@@ -180,7 +178,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
             ),
-            // Category name
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(

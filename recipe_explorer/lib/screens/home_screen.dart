@@ -57,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Recipe Explorer'),
+        title: const Text('TasteTrail'),
         actions: [
           // Search icon to open Search screen
           IconButton(

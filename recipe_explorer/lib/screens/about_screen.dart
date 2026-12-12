@@ -35,7 +35,7 @@ class AboutScreen extends StatelessWidget {
               const SizedBox(height: 24),
               // App name
               const Text(
-                'Recipe Explorer',
+                'TasteTrail',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 16),

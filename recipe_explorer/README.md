@@ -1,17 +1,18 @@
-# recipe_explorer
+# TasteTrail
 
-A new Flutter project.
+A Flutter recipe app that uses TheMealDB API. Browse categories, search meals,
+read full recipes and save favorites on the device.
 
-## Getting Started
+- **Name:** Ibragimova Nozima
+- **Student ID:** 2024891243
+- **Flutter version:** 3.47.5
+## How to run
+1. `git clone [https://github.com/nozima9/recipe_explorer.git]`
+2. `cd [repo folder]`
+3. `flutter pub get`
+4. Start an Android emulator, then `flutter run`
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Screenshots
+![Home](screenshots/home.png)
+![Detail](screenshots/search.png)
+![Favorites](screenshots/.png)

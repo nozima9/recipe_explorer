@@ -147,8 +147,11 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
       return const Center(child: Text('Meal not found'));
     }
 
+    // SingleChildScrollView makes the whole content scrollable.
+    // AlwaysScrollableScrollPhysics ensures it scrolls even when content is short.
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32), // Extra bottom padding
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
